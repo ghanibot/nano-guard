@@ -1,0 +1,40 @@
+scan_input: true
+scan_output: true
+
+policy:
+  # preset: strict | redact_pii | permissive
+  # OR configure per-scanner:
+
+  pii:
+    enabled: true
+    action: redact        # block | redact | warn | allow
+    min_severity: low
+
+  secrets:
+    enabled: true
+    action: block
+    min_severity: high
+
+  injection:
+    enabled: true
+    action: block
+    min_severity: medium
+
+  toxic:
+    enabled: true
+    action: block
+    min_severity: high
+
+  custom:
+    enabled: true
+    action: block
+
+  # Per-type overrides (override per-scanner policy)
+  overrides:
+    # pii_ip_address: warn
+    # pii_date_of_birth: allow
+
+# Patterns that are never flagged (regex)
+allowlist:
+  # - "test@example\\.com"
+  # - "192\\.168\\.1\\.100"
